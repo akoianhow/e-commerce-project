@@ -1,7 +1,7 @@
 import "./checkout-header.css";
 import CheckoutHeader from "./CheckoutHeader";
 import "./CheckoutPage.css";
-export default function CheckoutPage() {
+export default function CheckoutPage({ cart, setCarts }) {
   return (
     <>
       <title>Checkout</title>
