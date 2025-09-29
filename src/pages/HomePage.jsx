@@ -3,6 +3,7 @@ import "./HomePage.css";
 export default function HomePage() {
   return (
     <>
+      <title>ECommerce Project</title>
       <div className="header">
         <div className="left-section">
           <a href="index.html" className="header-link">
@@ -31,7 +32,6 @@ export default function HomePage() {
           </a>
         </div>
       </div>
-
       <div className="home-page">
         <div className="products-grid">
           <div className="product-container">
