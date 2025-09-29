@@ -5,7 +5,12 @@ import searchIcon from "./../../public/images/icons/search-icon.png";
 import cartIcon from "./../../public/images/icons/cart-icon.png";
 
 import "./Header.css";
-export default function Header() {
+export default function Header({ cart }) {
+  let totalQty = 0;
+
+  cart.forEach((cartItem) => {
+    totalQty += cartItem.quantity;
+  });
   return (
     <>
       <div className="header">
@@ -31,7 +36,7 @@ export default function Header() {
 
           <NavLink className="cart-link header-link" to="/checkout">
             <img className="cart-icon" src={cartIcon} />
-            <div className="cart-quantity">3</div>
+            <div className="cart-quantity">{totalQty}</div>
             <div className="cart-text">Cart</div>
           </NavLink>
         </div>
