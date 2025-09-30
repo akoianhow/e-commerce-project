@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { formatMoney } from "../../utils/money";
 import "./checkout-header.css";
 import CheckoutHeader from "./CheckoutHeader";
 import "./CheckoutPage.css";

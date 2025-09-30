@@ -4,12 +4,18 @@ import Header from "../../components/Header";
 import { useEffect, useState, Fragment } from "react";
 import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
-export default function Order({ cart }) {
+export default function OrdersPage({ cart }) {
   const [orders, setOrders] = useState([]);
   useEffect(() => {
-    axios.get("api/orders?expand=products").then((response) => {
+    // axios.get("api/orders?expand=products").then((response) => {
+    //   setOrders(response.data);
+    // });
+
+    const getOrdersData = async () => {
+      const response = await axios.get("api/orders?expand=products");
       setOrders(response.data);
-    });
+    };
+    getOrdersData();
   }, []);
   return (
     <>
