@@ -6,9 +6,16 @@ import ProductsGrid from "./ProductsGrid";
 export default function HomePage({ cart, setCarts }) {
   const [products, setProducts] = useState([]);
   useEffect(() => {
-    axios.get("api/products").then((response) => {
+    // Promise version...(replaced by async/await directly below this code)
+    // axios.get("api/products").then((response) => {
+    //   setProducts(response.data);
+    // });
+    //async/await version..
+    const getHomeData = async () => {
+      const response = await axios.get("/api/products");
       setProducts(response.data);
-    });
+    };
+    getHomeData();
   }, []);
 
   return (

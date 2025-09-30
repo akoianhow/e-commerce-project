@@ -12,9 +12,16 @@ function App() {
   const [cart, setCarts] = useState([]);
 
   useEffect(() => {
-    axios.get("api/cart-items?expand=product").then((response) => {
+    // Promise version...(replaced by async/await directly below this code)
+    // axios.get("api/cart-items?expand=product").then((response) => {
+    //   setCarts(response.data);
+    // });
+    // async/await version
+    const fetchAppData = async () => {
+      const response = await axios.get("api/cart-items?expand=product");
       setCarts(response.data);
-    });
+    };
+    fetchAppData();
   }, []);
   return (
     <>
