@@ -3,14 +3,9 @@ import "./HomePage.css";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import ProductsGrid from "./ProductsGrid";
-export default function HomePage({ cart, setCarts }) {
+export default function HomePage({ cart, loadCart }) {
   const [products, setProducts] = useState([]);
   useEffect(() => {
-    // Promise version...(replaced by async/await directly below this code)
-    // axios.get("api/products").then((response) => {
-    //   setProducts(response.data);
-    // });
-    //async/await version..
     const getHomeData = async () => {
       const response = await axios.get("/api/products");
       setProducts(response.data);
@@ -26,7 +21,7 @@ export default function HomePage({ cart, setCarts }) {
       <Header cart={cart} />
 
       <div className="home-page">
-        <ProductsGrid products={products} />
+        <ProductsGrid products={products} loadCart={loadCart} />
       </div>
     </>
   );

@@ -9,6 +9,7 @@ import PaymentSummary from "./PaymentSummary";
 export default function CheckoutPage({ cart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
+
   useEffect(() => {
     // axios
     //   .get("/api/delivery-options?expand=estimatedDeliveryTime")
@@ -23,19 +24,21 @@ export default function CheckoutPage({ cart }) {
 
       response = await await axios.get("/api/payment-summary");
       setPaymentSummary(response.data);
+
+      console.log(cart);
     };
     fetchCheckoutData();
 
     // axios.get("/api/payment-summary").then((response) => {
     //   setPaymentSummary(response.data);
     // });
-  }, []);
+  });
   return (
     <>
       <title>Checkout</title>
       <link rel="icon" type="image/svg+xml" href="./cart-favicon.png" />
 
-      <CheckoutHeader />
+      <CheckoutHeader cart={cart} />
 
       <div className="checkout-page">
         <div className="page-title">Review your order</div>

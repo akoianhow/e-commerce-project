@@ -11,25 +11,20 @@ import axios from "axios";
 function App() {
   const [cart, setCarts] = useState([]);
 
+  const loadCart = async () => {
+    const response = await axios.get("api/cart-items?expand=product");
+    setCarts(response.data);
+  };
   useEffect(() => {
-    // Promise version...(replaced by async/await directly below this code)
-    // axios.get("api/cart-items?expand=product").then((response) => {
-    //   setCarts(response.data);
-    // });
-    // async/await version
-    const fetchAppData = async () => {
-      const response = await axios.get("api/cart-items?expand=product");
-      setCarts(response.data);
-    };
-    fetchAppData();
+    loadCart();
   }, []);
   return (
     <>
       <Routes>
-        <Route index element={<HomePage cart={cart} setCarts={setCarts} />} />
+        <Route index element={<HomePage cart={cart} loadCart={loadCart} />} />
         <Route path="/checkout" element={<CheckoutPage cart={cart} />} />
         <Route path="/orders" element={<Order cart={cart} />} />
-        <Route path="/tracking" element={<Tracking />} />
+        <Route path="/tracking/:orderId/:productId" element={<Tracking />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
     </>
