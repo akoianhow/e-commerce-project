@@ -3,7 +3,7 @@ import DeliveryOptions from "./DeliveryOptions";
 import { formatMoney } from "../../utils/money";
 import CartItemDetails from "./CartItemDetails";
 import DeliveryDate from "./DeliveryDate";
-export default function OrderSummary({ deliveryOptions, cart }) {
+export default function OrderSummary({ deliveryOptions, cart, loadCart }) {
   return (
     <>
       <div className="order-summary">
@@ -26,6 +26,7 @@ export default function OrderSummary({ deliveryOptions, cart }) {
                   <DeliveryOptions
                     deliveryOptions={deliveryOptions}
                     cartItem={cartItem}
+                    loadCart={loadCart}
                   />
                 </div>
               </div>
